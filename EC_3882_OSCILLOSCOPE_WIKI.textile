@@ -46,31 +46,90 @@ En esta instancia, es necesario implementar las funcionalidades para lograr los 
 
 La lectura del puerto serial se incluyó de la siguiente manera:
 
+            % Inicializando puerto serial
+            delete(instrfind(('port'),('COM7')));
+            app.s = serial('COM7','BaudRate', 115200); % Mismo BaudRate del microcontrolador
+            set(app.s,'InputBufferSize',400);          % Cualquier tamaño que abarque los 360 de la trama
+            set(app.s,'Terminator','V');
+            fopen(app.s);
+            app.i = 0;           
 
+El tamaño del buffer puede ser cualquiera mientras que logre abarcar la trama de bits que son enviados por el puerto a la frecuencia de muestreo 2kHz, en este caso se escogió leer 90 datos por cada canal: 90*4=360. 
 
+La decodificación de la trama se realizó como se muestra a continuación:
 
-
-Donde 115200 es el mismo BaudRate del microcontrolador y el tamaño del buffer puede ser cualquiera mientras que logre abarcar la trama de bits que son enviados por el puerto a la frecuencia de muestreo 2kHz, esto es (2000/60)*4=133.33 (como mínimo).
-
-
-
-
-
-
-
-
-
-
-
-La decodificación de la trama se realizó de la siguiente manera:
+                while(1)
+                app.valorADC = fread(app.s,app.x,'uchar');
+                for v = 1:4                      % Para cada canal                                           
+                    if (app.valorADC(v) < 128)   % Empezar con los digitos 00 en la trama
+                        for q = v:4:359+v        % Adecuar buffer con sincronización
+                        app.k = q;                                                               
+                        app.MSB1 = bitand(app.valorADC(app.k),63)*64; 
+                        app.LSB1 = bitand(app.valorADC((app.k+1)),63);
+                        app.MSB2 = bitand(app.valorADC((app.k+2)),63)*64;
+                        app.LSB2 = bitand(app.valorADC((app.k+3)),63);
+                        
+                        % Canales incluyendo Offsets, amplitudes con los knobs, control de amplitud
+                        app.CH1_Data = 9 + app.A1*(app.MSB1 + app.LSB1)*3/4096;
+                        app.CH2_Data = 6 + app.A2*(app.MSB2 + app.LSB2)*3/4096; 
+                        app.CH3_Data = 4 + app.A3*(bitand(app.valorADC(app.k+2),64)/64);
+                        app.CH4_Data = 1 + app.A4*(bitand(app.valorADC(app.k+3),64)/64);
  
-Se lee del puerto “s” los bits que son recibidos. App.x representa la cantidad de datos a leer, en este caso la variable vale 364: 90*4 = 360. (se escogió 90 datos por cada uno de los 4 canales y +4 para tener holgura de un bit en cada canal).
+Se lee del puerto “s” los bits que son recibidos. App.x representa la cantidad de datos a leer por los 4 canales en total, en este caso la variable vale 364: 90*4 = 360. (se escogió 90 datos por cada uno de los 4 canales y +4 para tener holgura de un bit en cada canal).
 
-Se empieza a leer cuando se encuentren dos “0” seguidos. Para cada canal analógico se realizar operaciones de AND para extraer los bits correspondientes a cada uno y se asignan en orden a las variables temporales MSB1, LSB1, MSB2, LSB2. Luego se suman y se asignan a las variables a graficar. (En el caso de los canales digitales se asignan directamente a las variables a graficar el resultado de las operaciones). 
+Se empieza a leer cuando se encuentren dos “0” seguidos (como se estableció previamente en el protocolo de decodificación de la trama). Para cada canal analógico se realizar operaciones de AND para extraer los bits correspondientes a cada uno y se asignan en orden a las variables temporales MSB1, LSB1, MSB2, LSB2. Luego se suman y se asignan a las variables a graficar. (En el caso de los canales digitales se asignan directamente a las variables a graficar el resultado de las operaciones). 
 
-Finalmente, para los ajustes en las perillas, se realizaron cambios debido a que en la versión demo no se tuvo en consideración los conceptos de voltios por división y segundos por división manejados por los osciloscopios convencionales. Primeramente, se adecuaron las perillas de amplitud a 0.5 1 y 2 voltios por división respectivamente debido a la simplicidad de los valores al momento de realizar mediciones en el display. 
+Finalmente, para los ajustes en las perillas, se realizaron cambios debido a que en la versión demo no se tuvo en consideración los conceptos de voltios por división y segundos por división manejados por los osciloscopios convencionales. Primeramente, se adecuaron las perillas de amplitud a 0.5 1 y 2 voltios por división respectivamente debido a la simplicidad de los valores al momento de realizar mediciones en el display. El siguiente prodecimiento se implementó de igual manera para cada perilla corespondiente a cada uno de los canales:
 
-Luego se procedió a realizar los ajustes de la perilla del eje temporal. Para esto se estableció como base 5ms por división, y se modifica la variable App.Fs encargada se suma al contador que lleva el número de muestras que se grafican en pantalla. Los valores para cada etiqueta de la perilla del eje temporal fueron ajustados y establecidos acorde a los ms por división para que se lograra la coincidencia con la señal enviada. 
+            % Asignar valores de Knob Amplitud CH1 segun ajuste 
+            app.A1 = app.CH1Knob.Value;              
+            if isequal(app.A1,'0.5')
+                app.A1 = 2;
+            elseif isequal(app.A1,'2.0')
+                app.A1 = 0.5; 
+            else
+                app.A1 = 1;
+            end
 
- 
-Figura 2: Osciloscopio serial con señales para 4 canales.
+Luego se procedió a realizar los ajustes de la perilla del eje temporal. Para esto se estableció como base 5ms por división, y se modifica la variable app.Fs encargada se suma al contador que lleva el número de muestras que se grafican en pantalla. Los valores para cada etiqueta de la perilla del eje temporal fueron ajustados y establecidos acorde a los ms por división para que se lograra la coincidencia con la señal enviada y vista en el osciloscopio del laboratorio. 
+
+                        % Canales incluyendo Offsets, amplitudes con los knobs, control de amplitud
+                        app.CH1_Data = 9 + app.A1*(app.MSB1 + app.LSB1)*3/4096;
+                        app.CH2_Data = 6 + app.A2*(app.MSB2 + app.LSB2)*3/4096; 
+                        app.CH3_Data = 4 + app.A3*(bitand(app.valorADC(app.k+2),64)/64);
+                        app.CH4_Data = 1 + app.A4*(bitand(app.valorADC(app.k+3),64)/64);                                      
+                        
+                        % Asignar datos a la Animated Line
+                        addpoints(app.h1,app.i,app.CH1_Data) 
+                        addpoints(app.h2,app.i,app.CH2_Data)
+                        addpoints(app.h3,app.i,app.CH3_Data)
+                        addpoints(app.h4,app.i,app.CH4_Data)
+                        
+                        % Contador de muestras según valor del knob mSEC/DIV 
+                        app.i = app.i + app.Fs;     
+                        end 
+***
+            % Asignar valores de Knob SEC/DIV segun ajuste
+            app.Fs = app.mSECDIVKnob.Value;   
+            if isequal(app.Fs,'2.5')
+                app.Fs = 2;
+            elseif isequal(app.Fs,'5.0')  
+                app.Fs = 1;     
+            elseif isequal(app.Fs,'0.5')
+                app.Fs = 10;
+            else
+                app.Fs = 5; 
+            end
+
+***
+                        % Cuando llega al final del eje del display se resetea el contador y se hace flush al buffer                 
+                        if app.i>=90                % Longitud del eje 
+                            app.i = 0;              % Se resetea el contador de muestras              
+                            clearpoints(app.h1);    % Se limpian los objetos de AnimatedLine
+                            clearpoints(app.h2);
+                            clearpoints(app.h3);
+                            clearpoints(app.h4);
+                            flushinput(app.s);      % Se hace flush al buffer                   
+                        end 
+
+Luego de asignadas las variables de datos de cada canal y asignando a cada objeto animatedline los datos con respecto al contador de muestras i, se modifica el contador sumando app.Fs según sea el ajuste de la perilla, de esta forma, se logra que se llegue más pronto (o más lento) al valor límite del contador i (90). Cuando esto ocurre, se realiza flush al buffer, se limpian los puntos de los objetos animatedline y se reinicia el contador a 0 para empezar almacenar y graficar datos nuevamente. 
