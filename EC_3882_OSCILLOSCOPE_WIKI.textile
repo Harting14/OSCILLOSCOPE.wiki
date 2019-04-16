@@ -14,11 +14,19 @@ Sección: 1               Grupo: 1
 
 INTRODUCCIÓN
 
-ACONDICIONAMIENTO
+En este proyecto se explica el desarrollo de un osciloscopio digital. Se divide a modo general en 3 partes: canal de adquisición de datos, procesamiento y la interfaz gráfica con la interpretación de la señal de entrada. Dado este desglose, se tuvieron 3 objetivos principales: 
 
-MICROCONTROLADOR
+•Elaborar un sistema de adquisición y acondicionamiento de datos apto para el DEMOQE, que será nuestro microcontrolador a usar.
+•Codificar un programa que permita a nuestro microcontrolador procesar los datos y entregarlos a una PC.
+•Desarrollar una aplicación final para lograr la visualización de las señales obtenidas en una PC.
 
-Software de la Interfaz con AppDesigner en MATLAB R2017
+SISTEMA DE ADQUISICIÓN Y ACONDICIONAMIENTO DE DATOS
+
+
+CODIFICACIÓN EN MICROCONTROLADOR
+
+
+SOFTWARE DE LA INTERFAZ CON APPDESIGNER EN MATLAB R2017
 
 Se decidió emplear el entorno de desarrollo de aplicaciones de AppDesigner, con el objetivo de crear una interfaz que cumpla con las funciones básicas de un osciloscopio, capaz de manejar 4 canales diferentes: 2 análogicos y 2 digitales, observar dichas señales y realizar ajustes de sus amplitudes y en el eje de tiempo para realizar mediciones de las mismas.
 
