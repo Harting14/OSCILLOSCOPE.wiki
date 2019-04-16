@@ -22,11 +22,9 @@ Software de la Interfaz con AppDesigner en MATLAB R2017
 
 Se decidió emplear el entorno de desarrollo de aplicaciones de AppDesigner, con el objetivo de crear una interfaz que cumpla con las funciones básicas de un osciloscopio, capaz de manejar 4 canales diferentes: 2 análogicos y 2 digitales, observar dichas señales y realizar ajustes de sus amplitudes y en el eje de tiempo para realizar mediciones de las mismas.
 
-En primer lugar, se procedió a diseñar una primera versión demostrativa de la interfaz con AppDesigner. Se realizó la aplicación OSCILLOSCOPE_DEMO, la cual posee un display, perillas de amplitud y de eje frecuencial y botones de activación para cada canal, logrando así cierta semejanza deseada con respecto a un osciloscopio real. Se investigó acerca de cómo graficar con animaciones en tiempo real en MATLAB y, utilizando el comando AnimatedLine dentro de la interfaz, se graficaron 4 señales (seno, coseno y 2 señales cuadradas) acomodándolas de manera similar a cómo se vería en un osciloscopio convencional.
+En primer lugar, se procedió a diseñar una primera versión demostrativa de la interfaz con AppDesigner. Se realizó la aplicación OSCILLOSCOPE_DEMO, la cual posee un display, perillas de amplitud y de eje frecuencial y botones de activación para cada canal, logrando así cierta semejanza deseada con respecto a un osciloscopio real. 
 
-
-
-Figura 1: Osciloscopio versión ‘demo’ con señales para 4 canales.
+Se investigó acerca de cómo graficar con animaciones en tiempo real en MATLAB y, utilizando el comando AnimatedLine dentro de la interfaz, se graficaron 4 señales (seno, coseno y 2 señales cuadradas) acomodándolas de manera similar a cómo se vería en un osciloscopio convencional.
 
 Esta primera versión ya cuenta con las siguientes características:
 
@@ -75,11 +73,11 @@ La decodificación de la trama se realizó como se muestra a continuación:
                         app.CH3_Data = 4 + app.A3*(bitand(app.valorADC(app.k+2),64)/64);
                         app.CH4_Data = 1 + app.A4*(bitand(app.valorADC(app.k+3),64)/64);
  
-Se lee del puerto “s” los bits que son recibidos. App.x representa la cantidad de datos a leer por los 4 canales en total, en este caso la variable vale 364: 90*4 = 360. (se escogió 90 datos por cada uno de los 4 canales y +4 para tener holgura de un bit en cada canal).
+Se lee del puerto “s” los bits que son recibidos. App.x representa la cantidad de datos a leer por los 4 canales en total, en este caso la variable vale 364: 90*4 = 360. Se escogió 90 datos por cada uno de los 4 canales y +4 para tener holgura de un bit en cada canal.
 
-Se empieza a leer cuando se encuentren dos “0” seguidos (como se estableció previamente en el protocolo de decodificación de la trama). Para cada canal analógico se realizar operaciones de AND para extraer los bits correspondientes a cada uno y se asignan en orden a las variables temporales MSB1, LSB1, MSB2, LSB2. Luego se suman y se asignan a las variables a graficar. (En el caso de los canales digitales se asignan directamente a las variables a graficar el resultado de las operaciones). 
+Se empieza a leer cuando se encuentren dos “0” seguidos (como se estableció previamente en el protocolo de decodificación de la trama). Para cada canal analógico se realizar operaciones de AND para extraer los bits correspondientes a cada uno y se asignan en orden a las variables temporales MSB1, LSB1, MSB2, LSB2. Luego se suman y se asignan a las variables a graficar. En el caso de los canales digitales se asignan directamente a las variables a graficar el resultado de las operaciones. Cabe acotar que se escogieron offsets de 9, 6, 4 y 1 por comodidad al momento de separar y diferenciar cada señal graficada en pantalla. 
 
-Finalmente, para los ajustes en las perillas, se realizaron cambios debido a que en la versión demo no se tuvo en consideración los conceptos de voltios por división y segundos por división manejados por los osciloscopios convencionales. Primeramente, se adecuaron las perillas de amplitud a 0.5 1 y 2 voltios por división respectivamente debido a la simplicidad de los valores al momento de realizar mediciones en el display. El siguiente prodecimiento se implementó de igual manera para cada perilla corespondiente a cada uno de los canales:
+Finalmente, para los ajustes en las perillas, se realizaron cambios debido a que en la versión demo no se tuvo en consideración los conceptos de voltios por división y segundos por división manejados por los osciloscopios convencionales. Primeramente, se adecuaron las perillas de amplitud a 0.5 1 y 2 voltios por división respectivamente debido a la simplicidad de los valores al momento de realizar mediciones en el display. Se ajustan las variables app.A1, app.A2, app.A3 y app.A4 para cada canal. El siguiente prodecimiento se implementó de igual manera para cada perilla corespondiente a cada uno de los canales:
 
             % Asignar valores de Knob Amplitud CH1 segun ajuste 
             app.A1 = app.CH1Knob.Value;              
