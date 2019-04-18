@@ -32,7 +32,7 @@ Se decidió emplear el entorno de desarrollo de aplicaciones de AppDesigner, con
 
 En primer lugar, se procedió a diseñar una primera versión demostrativa de la interfaz con AppDesigner. Se realizó la aplicación OSCILLOSCOPE_DEMO, la cual posee un display, perillas de amplitud y de eje frecuencial y botones de activación para cada canal, logrando así cierta semejanza deseada con respecto a un osciloscopio real. 
 
-Se investigó acerca de cómo graficar con animaciones en tiempo real en MATLAB y, utilizando el comando AnimatedLine dentro de la interfaz, se graficaron 4 señales (seno, coseno y 2 señales cuadradas) acomodándolas de manera similar a cómo se vería en un osciloscopio convencional.
+Se investigó acerca de cómo graficar con animaciones en tiempo real en MATLAB y, utilizando el comando AnimatedLine dentro de la interfaz, se graficaron 4 señales (seno, coseno y 2 señales cuadradas) ubicándolas de manera similar a cómo se vería en un osciloscopio convencional.
 
 Esta primera versión ya cuenta con las siguientes características:
 
