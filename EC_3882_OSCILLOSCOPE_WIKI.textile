@@ -52,14 +52,8 @@ En esta instancia, es necesario implementar las funcionalidades para lograr los 
 
 La lectura del puerto serial se incluyó de la siguiente manera:
 
-            % Inicializando puerto serial
-            delete(instrfind(('port'),('COM7')));
-            app.s = serial('COM7','BaudRate', 115200); % Mismo BaudRate del microcontrolador
-            set(app.s,'InputBufferSize',400);          % Cualquier tamaño que abarque los 360 de la trama
-            set(app.s,'Terminator','V');
-            fopen(app.s);
-            app.i = 0;           
-
+!Imágenes/Código Puerto Serial.PNG!
+                          
 El tamaño del buffer puede ser cualquiera mientras que logre abarcar la trama de bits que son enviados por el puerto a la frecuencia de muestreo 2kHz, en este caso se escogió leer 90 datos por cada canal: 90*4=360. 
 
 La decodificación de la trama se realizó como se muestra a continuación:
