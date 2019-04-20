@@ -20,11 +20,13 @@ En este proyecto se explica el desarrollo de un osciloscopio digital. Se divide 
 •Codificar un programa que permita a nuestro microcontrolador procesar los datos y entregarlos a una PC.
 •Desarrollar una aplicación final para lograr la visualización de las señales obtenidas en una PC.
 
-SISTEMA DE ADQUISICIÓN Y ACONDICIONAMIENTO DE DATOS
+CIRCUITO DE ADQUISICIÓN Y ACONDICIONAMIENTO DE DATOS
 
+(F)
 
 CODIFICACIÓN EN MICROCONTROLADOR
 
+(F)
 
 SOFTWARE DE LA INTERFAZ CON APPDESIGNER EN MATLAB R2017
 
