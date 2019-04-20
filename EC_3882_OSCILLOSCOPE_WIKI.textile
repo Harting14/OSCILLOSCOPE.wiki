@@ -32,7 +32,7 @@ Se decidió emplear el entorno de desarrollo de aplicaciones de AppDesigner, con
 
 En primer lugar, se procedió a diseñar una primera versión demostrativa de la interfaz con AppDesigner. Se realizó la aplicación OSCILLOSCOPE_DEMO, la cual posee un display, perillas de amplitud y de eje frecuencial y botones de activación para cada canal, logrando así cierta semejanza deseada con respecto a un osciloscopio real. 
 
-!Imagenes(1)/OsciloscopioDemo.PNG!
+!https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(1)/OsciloscopioDemo.PNG!
 
 Se investigó acerca de cómo graficar con animaciones en tiempo real en MATLAB y, utilizando el comando AnimatedLine dentro de la interfaz, se graficaron 4 señales (seno, coseno y 2 señales cuadradas) ubicándolas de manera similar a cómo se vería en un osciloscopio convencional.
 
@@ -60,22 +60,7 @@ El tamaño del buffer puede ser cualquiera mientras que logre abarcar la trama d
 
 La decodificación de la trama se realizó como se muestra a continuación:
 
-                while(1)
-                app.valorADC = fread(app.s,app.x,'uchar');
-                for v = 1:4                      % Para cada canal                                           
-                    if (app.valorADC(v) < 128)   % Empezar con los digitos 00 en la trama
-                        for q = v:4:359+v        % Adecuar buffer con sincronización
-                        app.k = q;                                                               
-                        app.MSB1 = bitand(app.valorADC(app.k),63)*64; 
-                        app.LSB1 = bitand(app.valorADC((app.k+1)),63);
-                        app.MSB2 = bitand(app.valorADC((app.k+2)),63)*64;
-                        app.LSB2 = bitand(app.valorADC((app.k+3)),63);
-                        
-                        % Canales incluyendo Offsets, amplitudes con los knobs, control de amplitud
-                        app.CH1_Data = 9 + app.A1*(app.MSB1 + app.LSB1)*3/4096;
-                        app.CH2_Data = 6 + app.A2*(app.MSB2 + app.LSB2)*3/4096; 
-                        app.CH3_Data = 4 + app.A3*(bitand(app.valorADC(app.k+2),64)/64);
-                        app.CH4_Data = 1 + app.A4*(bitand(app.valorADC(app.k+3),64)/64);
+IMAGEN CODIGO DECODE
  
 Se lee del puerto “s” los bits que son recibidos. App.x representa la cantidad de datos a leer por los 4 canales en total, en este caso la variable vale 364: 90*4 = 360. Se escogió 90 datos por cada uno de los 4 canales y +4 para tener holgura de un bit en cada canal.
 
@@ -83,15 +68,7 @@ Se empieza a leer cuando se encuentren dos “0” seguidos (como se estableció
 
 Finalmente, para los ajustes en las perillas, se realizaron cambios debido a que en la versión demo no se tuvo en consideración los conceptos de voltios por división y segundos por división manejados por los osciloscopios convencionales. Primeramente, se adecuaron las perillas de amplitud a 0.5 1 y 2 voltios por división respectivamente debido a la simplicidad de los valores al momento de realizar mediciones en el display. Se ajustan las variables app.A1, app.A2, app.A3 y app.A4 para cada canal. El siguiente prodecimiento se implementó de igual manera para cada perilla corespondiente a cada uno de los canales:
 
-            % Asignar valores de Knob Amplitud CH1 segun ajuste 
-            app.A1 = app.CH1Knob.Value;              
-            if isequal(app.A1,'0.5')
-                app.A1 = 2;
-            elseif isequal(app.A1,'2.0')
-                app.A1 = 0.5; 
-            else
-                app.A1 = 1;
-            end
+           IMAGEN CODIGO KNOB AMP
 
 Luego se procedió a realizar los ajustes de la perilla del eje temporal. Para esto se estableció como base 5ms por división, y se modifica la variable app.Fs encargada se suma al contador que lleva el número de muestras que se grafican en pantalla. Los valores para cada etiqueta de la perilla del eje temporal fueron ajustados y establecidos acorde a los ms por división para que se lograra la coincidencia con la señal enviada y vista en el osciloscopio del laboratorio. 
 
