@@ -36,7 +36,7 @@ En primer lugar, se procedió a diseñar una primera versión demostrativa de la
 
 Se investigó acerca de cómo graficar con animaciones en tiempo real en MATLAB y, utilizando el comando AnimatedLine dentro de la interfaz, se graficaron 4 señales (seno, coseno y 2 señales cuadradas) ubicándolas de manera similar a cómo se vería en un osciloscopio convencional.
 
-!!https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(1)/OsciloscopioDemoGraficas.PNG!!
+!https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(1)/OsciloscopioDemoGraficas.PNG!
 
 Esta primera versión ya cuenta con las siguientes características:
 
@@ -74,11 +74,13 @@ Finalmente, para los ajustes en las perillas, se realizaron cambios debido a que
 
 !https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(1)/CodigoKnobAmp.PNG!
 
-Luego se procedió a realizar los ajustes de la perilla del eje temporal. Para esto se estableció como base 5ms por división, y se modifica la variable app.Fs encargada se suma al contador que lleva el número de muestras que se grafican en pantalla. Los valores para cada etiqueta de la perilla del eje temporal fueron ajustados y establecidos acorde a los ms por división para que se lograra la coincidencia con la señal enviada y vista en el osciloscopio del laboratorio. 
+Luego se procedió a realizar los ajustes de la perilla del eje temporal. Para esto se estableció como base 5ms por división, y se modifica la variable app.Fs encargada se suma al contador que lleva el número de muestras que se grafican en pantalla. 
 
 !https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(1)/Codigoapp.Fs.PNG!
                         
 !https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(1)/CodigoKnobTemp.PNG!
+
+Los valores para cada etiqueta de la perilla del eje temporal fueron ajustados y establecidos acorde a los ms por división para que se lograra la coincidencia con la señal enviada y vista en el osciloscopio del laboratorio. 
 
 !https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(1)/CodigoFlush.PNG!
 
