@@ -22,57 +22,41 @@ En este proyecto se explica el desarrollo de un osciloscopio digital. Se divide 
 
 CIRCUITO DE ADQUISICIÓN Y ACONDICIONAMIENTO DE DATOS
 
-El circuito consta de 4 canales, 2 analógicos y 2 digitales, el microcontrolador a usar trabaja entre 0v y 3v
-por lo cual las señales deben estar en este rango. Para lograr este acondicionamiento, se diseño un circuito 
-para los canales digitales y otro para los analogicos, los cuales explicaremos a continuacion:
+El circuito consta de 4 canales, 2 analógicos y 2 digitales, el microcontrolador a usar trabaja entre 0v y 3v por lo cual las señales deben estar en este rango. Para lograr este acondicionamiento, se diseño un circuito  para los canales digitales y otro para los analogicos, los cuales explicaremos a continuacion:
 
 Canales analogicos:
 
-Los circuitos tipicos para protecciones son divisores de voltajes con resistencias y diodos zenner, luego de probar ambos
-se opto por utilizar el zenner dado que con las resistencias que se disponian el voltaje caia mucho, dejando poca rango de valores
-lo cual empeora la conversion analogico digital en el microcontrolador. El circuito mostrado a continuacion consta de un buffer y el zenner 
-con su resistencia de proteccion. Luego se observa la medicion a la salida comprobando su funcionamiento.
+Los circuitos tipicos para protecciones son divisores de voltajes con resistencias y diodos zenner, luego de probar ambos se opto por utilizar el zenner dado que con las resistencias que se disponian el voltaje caia mucho, dejando poca rango de valores lo cual empeora la conversion analogico digital en el microcontrolador. El circuito mostrado a continuacion consta de un buffer y el zenner con su resistencia de proteccion. Luego se observa la medicion a la salida comprobando su funcionamiento.
 
 !https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/CircuitoAnalogico.PNG!
 !https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/SalidaAnalogico.PNG!
 
 Canales digitales:
 
-El DEMOQUE usa logica negada para los canales digitales, por lo que primero que se coloco un negador. Para este circuito se utilizo 
-doble proteccion, un divisor de voltaje y luego un zenner como el del circuito anterior. Igualmente podemos observar el circuito en la imagen y su salida.
+El DEMOQUE usa logica negada para los canales digitales, por lo que primero que se coloco un negador. Para este circuito se utilizo doble proteccion, un divisor de voltaje y luego un zenner como el del circuito anterior. Igualmente podemos observar el circuito en la imagen y su salida.
 
 !https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/CircuitoDigital.PNG!
 !https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/SalidaTTL.PNG!
 
-Una vez estos circuitos funcionaron correctamente, se procedio a conectar el microcontrolador a la salida y alimentarlo con la entrada deseada 
-para su futuro procesamiento. 
-
+Una vez estos circuitos funcionaron correctamente, se procedio a conectar el microcontrolador a la salida y alimentarlo con la entrada deseada para su futuro procesamiento. 
 
 CODIFICACIÓN EN MICROCONTROLADOR
 
-
-El microcontrolador debe recibir las entradas, digitalizarlas (en caso de ser necesario), empaquetarlas y enviarlas. Las entradas ya acondicionadas, son recibidas mediante el cable plano, 
-luego se utiliza el conversor ADC para las dos
-señales analogicas, asignandole como entrada los pines que reciben dichas señales. La conversion se realizo a 12 bits (requisito). A continuacion se muestra la configuracion del ADC:
+El microcontrolador debe recibir las entradas, digitalizarlas (en caso de ser necesario), empaquetarlas y enviarlas. Las entradas ya acondicionadas, son recibidas mediante el cable plano, luego se utiliza el conversor ADC para las dos señales analogicas, asignandole como entrada los pines que reciben dichas señales. La conversion se realizo a 12 bits(requisito). A continuacion se muestra la configuracion del ADC:
 
 !https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/CONFADC.png!
 
-Luego basta con tomar el valor del ADC cada 0.5ms (frecuencia de muestreo requerida) y para los canales digitales se asigno un bit
-al canal y se toma el valor del bit, ya son digitales por lo cual no requieren conversion.
+Luego basta con tomar el valor del ADC cada 0.5ms (frecuencia de muestreo requerida) y para los canales digitales se asigno un bit al canal y se toma el valor del bit, ya son digitales por lo cual no requieren conversion.
 
 Una vez hecho esto se debe codificar usando un protocolo lo mas eficiente posible que permita sincronizacion.
-El protocolo utilizado consistio de bloques de 4 bytes, los bits menos significativos de cada byte tenian 6 bits de cada canal analogico
-completando los 24 bits (2 muestras de 12 bits obtenidas del conversor), ordenados en el primer byte los MSB del canal 1, en el segundo los LSB y 
-el canal 2 en el mismo esquema en los bytes 3 y 4. Restan los 2 bits mas significativos de cada byte, donde los mas significativos fueron 
-fijados en 0 el primer byte y en 1 los demas para lograr sincronismo, dejando el otro bit para canales digitales (un total de 4 de los cuales 
-utilizaremos 2, el byte 3 y 4).
+
+El protocolo utilizado consistio de bloques de 4 bytes, los bits menos significativos de cada byte tenian 6 bits de cada canal analogico completando los 24 bits (2 muestras de 12 bits obtenidas del conversor), ordenados en el primer byte los MSB del canal 1, en el segundo los LSB y el canal 2 en el mismo esquema en los bytes 3 y 4. Restan los 2 bits mas significativos de cada byte, donde los mas significativos fueron fijados en 0 el primer byte y en 1 los demas para lograr sincronismo, dejando el otro bit para canales digitales (un total de 4 de los cuales utilizaremos 2, el byte 3 y 4).
 
 Esto se realizo de la siguiente manera:
 
 !https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/Codigo.PNG!
 
-Luego de este proceso, los datos ya estan listos para enviar, para lo cual se utilizo el puerto serial y la funcion de enviar bloques que esta tiene, configurado a 
-115200 baud y el buffer de tamano 4 (lo que se quiere enviar).
+Luego de este proceso, los datos ya estan listos para enviar, para lo cual se utilizo el puerto serial y la funcion de enviar bloques que esta tiene, configurado a 115200 baud y el buffer de tamano 4 (lo que se quiere enviar).
 
 !https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/CONFSERIAL.PNG!
 
