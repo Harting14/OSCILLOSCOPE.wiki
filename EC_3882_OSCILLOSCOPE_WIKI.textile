@@ -33,14 +33,16 @@ se opto por utilizar el zenner dado que con las resistencias que se disponian el
 lo cual empeora la conversion analogico digital en el microcontrolador. El circuito mostrado a continuacion consta de un buffer y el zenner 
 con su resistencia de proteccion. Luego se observa la medicion a la salida comprobando su funcionamiento.
 
-IMAGENES ANALOGICO
+!https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/CircuitoAnalogico.PNG!
+!https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/SalidaAnalogico.PNG!
 
 Canales digitales:
 
 El DEMOQUE usa logica negada para los canales digitales, por lo que primero que se coloco un negador. Para este circuito se utilizo 
 doble proteccion, un divisor de voltaje y luego un zenner como el del circuito anterior. Igualmente podemos observar el circuito en la imagen y su salida.
 
-IMAGENES DIGITAL
+!https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/CircuitoDigital.PNG!
+!https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/SalidaTTL.PNG!
 
 Una vez estos circuitos funcionaron correctamente, se procedio a conectar el microcontrolador a la salida y alimentarlo con la entrada deseada 
 para su futuro procesamiento. 
