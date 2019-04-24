@@ -67,12 +67,13 @@ utilizaremos 2, el byte 3 y 4).
 
 Esto se realizo de la siguiente manera:
 
-imagenes codigo
+!https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/Codigo.PNG!
 
 Luego de este proceso, los datos ya estan listos para enviar, para lo cual se utilizo el puerto serial y la funcion de enviar bloques que esta tiene, configurado a 
 115200 baud y el buffer de tamano 4 (lo que se quiere enviar).
 
-imagen configuracion serial
+!https://github.com/Harting14/OSCILLOSCOPE/blob/master/Imagenes(2)/CONFSERIAL.PNG!
+
 SOFTWARE DE LA INTERFAZ CON APPDESIGNER EN MATLAB R2017
 
 Se decidió emplear el entorno de desarrollo de aplicaciones de AppDesigner, con el objetivo de crear una interfaz que cumpla con las funciones básicas de un osciloscopio, capaz de manejar 4 canales diferentes: 2 análogicos y 2 digitales, observar dichas señales y realizar ajustes de sus amplitudes y en el eje de tiempo para realizar mediciones de las mismas.
